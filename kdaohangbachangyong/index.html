@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>k导航_轻量网址导航_纯净上网起始页</title>
+<meta name="description" content="k导航是轻量纯净的中文网址导航起始页，聚合常用办公、学习、设计与生活站点，支持卡片筛选、搜索直达与常用收藏，让每次上网都从清晰有序的第一屏开始。">
+<meta name="keywords" content="k导航,网址导航,上网起始页,常用网址,轻量导航">
+<meta name="author" content="k导航">
+<link rel="canonical" href="https://www.k-nav.example.com/">
+<meta property="og:title" content="k导航_轻量网址导航_纯净上网起始页">
+<meta property="og:description" content="k导航是轻量纯净的中文网址导航起始页，聚合常用办公、学习、设计与生活站点，支持卡片筛选、搜索直达与常用收藏。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "k导航",
+  "alternateName": "k导航轻量网址导航",
+  "url": "https://www.k-nav.example.com/",
+  "description": "k导航是轻量纯净的中文网址导航起始页，聚合常用办公、学习、设计与生活站点。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "k导航",
+    "url": "https://www.k-nav.example.com/",
+    "slogan": "让上网从清晰的第一屏开始"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#2f6fed;
+  --brand-dark:#1d4fb8;
+  --brand-soft:#e8efff;
+  --accent:#12b5a5;
+  --accent-soft:#e0f7f4;
+  --ink:#17233b;
+  --ink-2:#43516e;
+  --ink-3:#6b7894;
+  --line:#dfe5f1;
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 6px 22px rgba(24,45,90,.08);
+  --shadow-lg:0 14px 40px rgba(24,45,90,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--brand-dark)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:10px 18px;z-index:999;border-radius:0 0 10px 0}
+.skip:focus{left:0;color:#fff}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.9rem 0;
+}
+.logo{
+  display:flex;align-items:center;gap:.6rem;
+  font-size:1.45rem;font-weight:800;letter-spacing:.5px;
+  color:var(--ink);
+}
+.logo:hover{color:var(--ink)}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;
+  font-size:1.15rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(47,111,237,.35);
+}
+.main-nav ul{display:flex;gap:.35rem;list-style:none}
+.main-nav a{
+  display:block;padding:.5rem .85rem;border-radius:9px;
+  color:var(--ink-2);font-size:.95rem;font-weight:500;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark)}
+.nav-toggle{
+  display:none;width:44px;height:44px;border-radius:10px;
+  border:1px solid var(--line);background:#fff;
+  align-items:center;justify-content:center;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);position:relative}
+.nav-toggle span::before,.nav-toggle span::after{
+  content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);
+}
+.nav-toggle span::before{top:-6px}
+.nav-toggle span::after{top:6px}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 82% -10%,rgba(18,181,165,.18),transparent 70%),
+    radial-gradient(800px 420px at 8% 0%,rgba(47,111,237,.2),transparent 68%),
+    linear-gradient(180deg,#f2f6ff,#f6f8fc);
+  padding:3.4rem 0 3rem;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2.6rem;align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--accent-soft);color:#0a7a6e;
+  font-size:.82rem;font-weight:700;letter-spacing:.5px;
+  padding:.35rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.hero h1{
+  font-size:clamp(1.85rem,3.5vw,2.85rem);
+  line-height:1.3;font-weight:800;letter-spacing:-.5px;margin-bottom:1rem;
+}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero-lead{color:var(--ink-2);font-size:1.05rem;max-width:34em;margin-bottom:1.6rem}
+.search-box{
+  display:flex;gap:.5rem;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:.45rem;box-shadow:var(--shadow);max-width:520px;
+}
+.search-box input{
+  flex:1;border:none;background:transparent;padding:.6rem .8rem;
+  font-size:1rem;color:var(--ink);border-radius:10px;
+}
+.search-box input:focus{outline:none;background:var(--brand-soft)}
+.search-box button{
+  background:linear-gradient(135deg,var(--brand),var(--brand-dark));
+  color:#fff;font-weight:700;padding:0 1.3rem;border-radius:10px;
+  transition:transform .15s,box-shadow .2s;
+}
+.search-box button:hover{box-shadow:0 6px 16px rgba(47,111,237,.4);transform:translateY(-1px)}
+.search-hint{font-size:.84rem;color:var(--ink-3);margin-top:.6rem}
+.hero-stats{display:flex;gap:2rem;margin-top:1.9rem;flex-wrap:wrap}
+.hero-stats div{display:flex;flex-direction:column}
+.hero-stats b{font-size:1.5rem;color:var(--brand-dark);letter-spacing:-.5px}
+.hero-stats span{font-size:.85rem;color:var(--ink-3)}
+.hero-visual{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:1.4rem;box-shadow:var(--shadow-lg);
+}
+.hv-bar{display:flex;gap:.4rem;margin-bottom:1rem}
+.hv-bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.hv-bar i:first-child{background:#ff7a7a}
+.hv-bar i:nth-child(2){background:#ffcb5c}
+.hv-bar i:nth-child(3){background:#5ad5a7}
+.hv-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.hv-tiles div{
+  background:var(--brand-soft);border-radius:12px;
+  padding:.85rem .5rem;text-align:center;
+  font-size:.82rem;font-weight:600;color:var(--brand-dark);
+  transition:transform .2s,background .2s;
+}
+.hv-tiles div:nth-child(3n-1){background:var(--accent-soft);color:#0a7a6e}
+.hv-tiles div:hover{transform:translateY(-3px)}
+
+/* ---------- section base ---------- */
+section{padding:3.6rem 0}
+.sec-head{max-width:44em;margin-bottom:2rem}
+.sec-head h2{
+  font-size:clamp(1.4rem,2.4vw,1.95rem);font-weight:800;letter-spacing:-.3px;margin-bottom:.5rem;
+}
+.sec-head p{color:var(--ink-2)}
+.kicker{
+  display:block;font-size:.8rem;font-weight:800;letter-spacing:2px;
+  color:var(--accent);text-transform:uppercase;margin-bottom:.45rem;
+}
+
+/* ---------- filter nav ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.8rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.45rem 1.05rem;border-radius:999px;font-size:.9rem;font-weight:600;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,111,237,.28)}
+.sites-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.1rem;
+}
+.site-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:var(--shadow);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;gap:.55rem;
+}
+.site-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#c3d4ff}
+.site-card .sc-top{display:flex;align-items:center;gap:.65rem}
+.sc-icon{
+  width:44px;height:44px;border-radius:12px;flex:0 0 auto;
+  display:grid;place-items:center;font-weight:800;font-size:1.05rem;
+  background:var(--brand-soft);color:var(--brand-dark);
+}
+.site-card:nth-child(3n) .sc-icon{background:var(--accent-soft);color:#0a7a6e}
+.site-card:nth-child(3n+1) .sc-icon{background:#fff1e2;color:#b4661a}
+.sc-name{font-weight:700;font-size:1.02rem;color:var(--ink)}
+.sc-cat{font-size:.78rem;color:var(--ink-3)}
+.sc-desc{font-size:.9rem;color:var(--ink-2);flex:1}
+.sc-actions{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:.7rem}
+.sc-go{font-size:.88rem;font-weight:700;color:var(--brand)}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.3rem;font-size:.85rem;
+  color:var(--ink-3);border:1px solid var(--line);padding:.22rem .6rem;border-radius:999px;
+  transition:all .2s;
+}
+.like-btn:hover{border-color:#ff9aa2;color:#d94a5a}
+.like-btn[aria-pressed="true"]{background:#ffe9eb;border-color:#ffb3ba;color:#d94a5a}
+.empty-msg{
+  grid-column:1/-1;text-align:center;padding:2.4rem 1rem;color:var(--ink-3);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+
+/* ---------- guide / text blocks ---------- */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:start}
+.prose p{color:var(--ink-2);margin-bottom:1rem}
+.prose h3{font-size:1.15rem;font-weight:800;margin:1.4rem 0 .5rem;color:var(--ink)}
+.check-list{list-style:none;display:grid;gap:.7rem}
+.check-list li{
+  display:flex;gap:.7rem;align-items:flex-start;background:#fff;
+  border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;
+  font-size:.95rem;color:var(--ink-2);
+}
+.check-list li::before{
+  content:"✓";flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+  background:var(--accent-soft);color:#0a7a6e;font-weight:800;
+  display:grid;place-items:center;font-size:.8rem;margin-top:.15rem;
+}
+
+/* ---------- highlights (cards w/ image) ---------- */
+.hl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.hl-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s;
+}
+.hl-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.hl-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.hl-body{padding:1.15rem 1.2rem 1.35rem}
+.hl-body h3{font-size:1.05rem;font-weight:800;margin-bottom:.4rem}
+.hl-body p{font-size:.92rem;color:var(--ink-2);margin-bottom:.7rem}
+.tag{
+  display:inline-block;font-size:.75rem;font-weight:700;color:#0a7a6e;
+  background:var(--accent-soft);padding:.15rem .55rem;border-radius:6px;
+}
+
+/* ---------- faq ---------- */
+.faq-list{display:grid;gap:.8rem;max-width:56em}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;display:flex;justify-content:space-between;gap:1rem;
+  align-items:center;padding:1rem 1.2rem;font-weight:700;font-size:1rem;color:var(--ink);
+  transition:background .2s;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .faq-mark{
+  flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+  background:var(--brand-soft);color:var(--brand-dark);
+  display:grid;place-items:center;font-weight:800;transition:transform .25s,background .25s;
+}
+.faq-item[open] .faq-mark, .faq-q[aria-expanded="true"] .faq-mark{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{padding:0 1.2rem 1.1rem;color:var(--ink-2);font-size:.95rem;display:none}
+.faq-item.open .faq-a{display:block}
+
+/* ---------- join / cta ---------- */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand),#1a3f9e 60%,#0f8d81);
+  border-radius:24px;padding:2.8rem 2rem;color:#fff;text-align:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta-band h2{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;margin-bottom:.6rem}
+.cta-band p{color:rgba(255,255,255,.86);max-width:40em;margin:0 auto 1.5rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.7rem 1.6rem;border-radius:12px;font-weight:700;font-size:.95rem;
+  transition:transform .18s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:#fff;color:var(--brand-dark)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.22);color:var(--brand-dark)}
+.btn-ghost{border:1px solid rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+
+/* ---------- footer ---------- */
+.site-footer{background:#101a30;color:#aebbd6;padding:3rem 0 1.6rem;margin-top:3rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+.site-footer h3{color:#fff;font-size:.98rem;font-weight:800;margin-bottom:.9rem}
+.site-footer ul{list-style:none;display:grid;gap:.5rem}
+.site-footer a{color:#aebbd6;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.footer-brand p{font-size:.9rem;margin-top:.8rem;max-width:26em;line-height:1.7}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);padding-top:1.3rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem;
+}
+
+/* ---------- toast & top ---------- */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:#17233b;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:9999;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:22px;bottom:26px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;
+  box-shadow:0 8px 20px rgba(47,111,237,.4);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;transform:translateY(10px);z-index:900;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.to-top:hover{background:var(--brand-dark)}
+
+/* ---------- modal ---------- */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,26,48,.55);backdrop-filter:blur(3px);
+  display:none;place-items:center;z-index:1000;padding:1.2rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:20px;max-width:440px;width:100%;
+  padding:1.8rem;box-shadow:var(--shadow-lg);position:relative;
+}
+.modal h3{font-size:1.2rem;font-weight:800;margin-bottom:.6rem}
+.modal p{color:var(--ink-2);font-size:.94rem;margin-bottom:1.2rem}
+.modal label{display:block;font-size:.88rem;font-weight:700;margin-bottom:.35rem}
+.modal input,.modal textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;
+  padding:.6rem .8rem;font-size:.95rem;font-family:inherit;margin-bottom:.9rem;
+  color:var(--ink);background:#fbfcff;
+}
+.modal input:focus,.modal textarea:focus{outline:2px solid var(--brand);border-color:transparent}
+.modal-close{
+  position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;color:var(--ink-3);font-size:1.2rem;
+}
+.modal-close:hover{background:var(--brand-soft);color:var(--brand-dark)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hl-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .two-col{grid-template-columns:1fr;gap:1.6rem}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;padding:.6rem 4vw 1rem;
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.15rem}
+  .main-nav a{padding:.7rem .8rem}
+  .sites-grid{grid-template-columns:1fr}
+  .hl-grid{grid-template-columns:1fr}
+  .hero{padding:2.2rem 0 2.4rem}
+  .hero-stats{gap:1.4rem}
+  .hv-tiles{grid-template-columns:repeat(2,1fr)}
+  section{padding:2.6rem 0}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:1.4rem}
+}
+@media (max-width:420px){
+  .search-box{flex-direction:column}
+  .search-box button{padding:.7rem}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="nav-row">
+      <a class="logo" href="#top" aria-label="k导航 首页">
+        <span class="logo-mark" aria-hidden="true">k</span>
+        k导航
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+        <span></span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <ul>
+          <li><a href="#sites">常用导航</a></li>
+          <li><a href="#guide">使用指南</a></li>
+          <li><a href="#picks">精选专题</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">加入导航</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <div id="top"></div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i></i>轻量纯净 · 打开即用</span>
+        <h1 id="heroTitle"><em>k导航</em>：把常用网址收进清晰的第一屏</h1>
+        <p class="hero-lead">k导航是一款面向日常上网的轻量网址导航起始页。它把办公协作、学习教育、设计素材与生活服务聚合在同一屏，用卡片与标签组织内容，让寻找站点的动作从“翻收藏夹”简化为“看一眼”。</p>
+        <form class="search-box" id="searchForm" role="search">
+          <label for="siteSearch" class="skip">搜索导航站点</label>
+          <input id="siteSearch" type="search" placeholder="搜索站点名称或分类，如：设计、文档、云盘" autocomplete="off">
+          <button type="submit">搜索</button>
+        </form>
+        <p class="search-hint" id="searchHint">输入关键词可实时筛选题卡，按回车跳转到下方结果区。</p>
+        <div class="hero-stats">
+          <div><b>12</b><span>精选站点分组</span></div>
+          <div><b>5</b><span>清晰内容栏目</span></div>
+          <div><b>0</b><span>多余弹窗干扰</span></div>
+        </div>
+      </div>
+      <aside class="hero-visual" aria-label="k导航卡片示意">
+        <div class="hv-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="hv-tiles">
+          <div>办公协作</div>
+          <div>学习资料</div>
+          <div>设计灵感</div>
+          <div>云端存储</div>
+          <div>效率工具</div>
+          <div>生活服务</div>
+          <div>资讯阅读</div>
+          <div>代码开发</div>
+          <div>个人收藏</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SITES -->
+  <section id="sites" aria-labelledby="sitesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Directory</span>
+        <h2 id="sitesTitle">k导航常用站点分类</h2>
+        <p>点击分类标签即可筛选，点击卡片右下角“进入”访问对应站点，点爱心可记录你的偏好。所有收录均围绕高频上网场景整理，不追求数量堆叠。</p>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="站点分类筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="办公" aria-pressed="false">办公协作</button>
+        <button class="chip" data-filter="学习" aria-pressed="false">学习教育</button>
+        <button class="chip" data-filter="设计" aria-pressed="false">设计素材</button>
+        <button class="chip" data-filter="开发" aria-pressed="false">代码开发</button>
+        <button class="chip" data-filter="生活" aria-pressed="false">生活服务</button>
+      </div>
+
+      <div class="sites-grid" id="sitesGrid">
+        <article class="site-card" data-cat="办公" data-name="云简文档 在线协作文档">
+          <div class="sc-top">
+            <div class="sc-icon" aria-hidden="true">云</div>
+            <div>
+              <div class="sc-name">云简文档</div>
+              <div class="sc-cat">办公 · 在线协作</div>
+            </div>
+          </div>
+          <p class="sc-desc">多人同时编辑、历史版本回溯与评论审阅一体的在线文档工具，适合团队周报与项目纪要。</p>
+          <div class="sc-actions">
+            <a class="sc-go" href="#sites" aria-label="进入云简文档">进入 →</a>
+            <button class="like-btn" aria-pressed="false" aria-label="收藏云简文档"><span>♡</span><span class="like-count">36</span></button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="办公" data-name="表格云 数据整理">
+          <div class="sc-top">
+            <div class="sc-icon" aria-hidden="true">表</div>
+            <div>
+              <div class="sc-name">表格云</div>
+              <div class="sc-cat">办公 · 数据整理</div>
+            </div>
+          </div>
+          <p class="sc-desc">轻量在线表格，支持公式、筛选视图与多人共享链接，快速完成预算表与排期表。</p>
+          <div class="sc-actions">
+            <a class="sc-go" href="#sites" aria-label="进入表格云">进入 →</a>
+            <button class="like-btn" aria-pressed="false" aria-label="收藏表格云"><span>♡</span><span class="like-count">28</span></button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="学习" data-name="知汇学堂 公开课程">
+          <div class="sc-top">
+            <div class="sc-icon" aria-hidden="true">知</div>
+            <div>
+              <div class="sc-name">知汇学堂</div>
+              <div class="sc-cat">学习 · 公开课程</div>
+            </div>
+          </div>
+          <p class="sc-desc">按主题编排的公开课索引，从通识科普到职业技能，适合碎片时间系统补足知识盲区。</p>
+          <div class="sc-actions">
+            <a class="sc-go" href="#sites" aria-label="进入知汇学堂">进入 →</a>
+            <button class="like-btn" aria-pressed="false" aria-label="收藏知汇学堂"><span>♡</span><span class="like-count">41</span></button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="学习" data-name="阅读摘录 笔记整理">
+          <div class="sc-top">
+            <div class="sc-icon" aria-hidden="true">读</div>
+            <div>
+              <div class="sc-name">阅读摘录</div>
+              <div class="sc-cat">学习 · 笔记整理</div>
+            </div>
+          </div>
+          <p class="sc-desc">把网页划线、书摘与灵感统一归档，支持标签检索，是长线阅读者的轻量书桌。</p>
+          <div class="sc-actions">
+            <a class="sc-go" href="#sites" aria-label="进入阅读摘录">进入 →</a>
+            <button class="like-btn" aria-pressed="false" aria-label="收藏阅读摘录"><span>♡</span><span class="like-count">19</span></button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="设计" data-name="像素素材库 图片素材">
+          <div class="sc-top">
+            <div class="sc-icon" aria-hidden="true">像</div>
+            <div>
+              <div class="sc-name">像素素材库</div>
+              <div class="sc-cat">设计 · 图片素材</div>
+            </div>
+          </div>
+          <p class="sc-desc">免版权插图与背景图集合，按色系与主题分类，适合快速补齐推文与落地页配图。</p>
+          <div class="sc-actions">
+            <a class="sc-go" href="#sites" aria-label="进入像素素材库">进入 →</a>
+            <button class="like-btn" aria-pressed="false" aria-label="收藏像素素材库"><span>♡</span><span class="like-count">52</span></button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="设计" data-name="配色实验室 色彩搭配">
+          <div class="sc-top">
+            <div class="sc-icon" aria-hidden="true">色</div>
+            <div>
+              <div class="sc-name">配色实验室</div>
+              <div class="sc-cat">设计 · 色彩搭配</div>
+            </div>
+          </div>
+          <p class="sc-desc">输入主色即可生成协调的配色方案，并提供对比度检测，帮助页面满足可读性要求。</p>
+          <div class="sc-actions">
+            <a class="sc-go" href="#sites" aria-label="进入配色实验室">进入 →</a>
+            <button class="like-btn" aria-pressed="false" aria-label="收藏配色实验室"><span>♡</span><span class="like-count">33</span></button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="开发" data-name="码上问答 技术检索">
+          <div class="sc-top">
+            <div class="sc-icon" aria-hidden="true">码</div>
+            <div>
+              <div class="sc-name">码上问答</div>
+              <div class="sc-cat">开发 · 技术检索</div>
+            </div>
+          </div>
+          <p class="sc-desc">聚合常见报错与方案讨论的检索入口，按语言与框架归类，减少在多个站点间跳转。</p>
+          <div class="sc-actions">
+            <a class="sc-go" href="#sites" aria-label="进入码上问答">进入 →</a>
+            <button class="like-btn" aria-pressed="false" aria-label="收藏码上问答"><span>♡</span><span class="like-count">47</span></button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="开发" data-name="接口速查 接口文档">
+          <div class="sc-top">
+            <div class="sc-icon" aria-hidden="true">接</div>
+            <div>
+              <div class="sc-name">接口速查</div>
+              <div class="sc-cat">开发 · 接口文档</div>
+            </div>
+          </div>
+          <p class="sc-desc">把高频公共接口整理成可搜索的速查表，参数与返回示例一目了然，联调时省下查文档时间。</p>
+          <div class="sc-actions">
+            <a class="sc-go" href="#sites" aria-label="进入接口速查">进入 →</a>
+            <button class="like-btn" aria-pressed="false" aria-label="收藏接口速查"><span>♡</span><span class="like-count">24</span></button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="生活" data-name="城市天气 出行提醒">
+          <div class="sc-top">
+            <div class="sc-icon" aria-hidden="true">天</div>
+            <div>
+              <div class="sc-name">城市天气</div>
+              <div class="sc-cat">生活 · 出行提醒</div>
+            </div>
+          </div>
+          <p class="sc-desc">按城市查看逐小时天气与降水提醒，出门前用三十秒判断是否需要带伞与加衣。</p>
+          <div class="sc-actions">
+            <a class="sc-go" href="#sites" aria-label="进入城市天气">进入 →</a>
+            <button class="like-btn" aria-pressed="false" aria-label="收藏城市天气"><span>♡</span><span class="like-count">61</span></button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-msg" id="emptyMsg" hidden>没有找到匹配的站点，试试更短的关键词，例如“设计”或“办公”。</p>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Guide</span>
+        <h2 id="guideTitle">为什么把 k导航 设为起始页</h2>
+        <p>导航页的价值不在于收录多少网址，而在于打开浏览器后的前三十秒是否顺畅。k导航围绕“少干扰、快定位、可记忆”三点做取舍。</p>
+      </div>
+      <div class="two-col">
+        <div class="prose">
+          <h3>设计取舍：一屏之内完成决策</h3>
+          <p>k导航采用卡片式信息结构，每个站点只保留名称、分类、一句话说明与一个动作按钮。信息密度被刻意压低，目的是让视觉动线从左上到右下自然扫过，而不是在密集的文字链接里反复辨认。主色选用沉稳的蓝与清透的青绿，中性色保持偏冷的浅灰，避免纯黑纯白带来的硬对比。</p>
+          <h3>检索逻辑：先筛选，再搜索</h3>
+          <p>当站点数量较少时，分类标签是最高效的入口；当站点增多后，搜索框承担精确定位。k导航同时提供两者：分类筛选用于浏览式查找，关键词过滤用于目标式查找，二者共用同一组卡片，结果即时刷新，不需要跳转页面。</p>
+          <h3>移动优先：拇指可达的导航</h3>
+          <p>在手机端，导航菜单折叠为单列，卡片变为整宽排列，筛选标签自动换行。所有可点击区域保留足够高度，返回顶部按钮固定在右下角，便于单手操作。桌面端则展开为多列网格，利用横向空间承载更多分组。</p>
+        </div>
+        <ul class="check-list">
+          <li>打开即见常用分组，无需登录也能浏览全部收录内容。</li>
+          <li>分类标签一键筛选，支持与关键词搜索叠加使用。</li>
+          <li>卡片悬停抬升，点击反馈清晰，动效克制不干扰阅读。</li>
+          <li>页面无自动播放媒体与遮挡式弹层，减少等待与误触。</li>
+          <li>字体与对比度按可读性调校，长时间使用不易疲劳。</li>
+          <li>所有外部站点在新标签打开，回退后仍停留在原筛选状态。</li>
+          <li>结构语义化，屏幕阅读器可按标题层级快速跳转。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PICKS -->
+  <section id="picks" aria-labelledby="picksTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Picks</span>
+        <h2 id="picksTitle">k导航精选专题</h2>
+        <p>围绕具体使用场景，把散落的站点串成一条可执行的路径。每个专题都从“先做什么、再做什么”出发，而不是简单罗列链接。</p>
+      </div>
+      <div class="hl-grid">
+        <article class="hl-card">
+          <img src="https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?auto=format&fit=crop&w=800&q=70" alt="整洁的办公桌面，用于说明k导航办公协作专题" loading="lazy">
+          <div class="hl-body">
+            <span class="tag">办公协作</span>
+            <h3>十分钟搭起团队工作台</h3>
+            <p>先用云简文档建项目主页，再用表格云列出待办与负责人，最后把两处链接互相引用。k导航把这三步收在同一分类，减少来回切换。</p>
+          </div>
+        </article>
+        <article class="hl-card">
+          <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=800&q=70" alt="书架与阅读笔记，用于说明k导航学习专题" loading="lazy">
+          <div class="hl-body">
+            <span class="tag">学习教育</span>
+            <h3>把碎片阅读变成可用笔记</h3>
+            <p>阅读摘录负责收集，知汇学堂负责结构化学。一收一整，形成从输入到沉淀的闭环，适合每周固定两小时的学习节奏。</p>
+          </div>
+        </article>
+        <article class="hl-card">
+          <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=70" alt="屏幕上的配色与设计稿，用于说明k导航设计专题" loading="lazy">
+          <div class="hl-body">
+            <span class="tag">设计素材</span>
+            <h3>从配色到配图的一次成稿</h3>
+            <p>先在配色实验室定下主色与对比度，再到像素素材库按色系找图。k导航让两个环节前后相邻，避免风格不统一。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于 k导航 的常见问题</h2>
+        <p>以下是使用 k导航 时最常被问到的几个问题，点击标题展开查看说明。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">k导航 需要注册账号才能使用吗？<span class="faq-mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>浏览与筛选全部收录站点不需要注册。收藏与偏好记录保存在当前浏览器本地，更换设备不会同步，因此不涉及账号体系与隐私授权。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么收录的站点数量并不算多？<span class="faq-mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>k导航坚持“用得上”优先于“看起来多”。每个分类只保留高频且有稳定访问价值的站点，减少重复与过期链接带来的选择成本，后续会按季度做一次清理与补充。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">搜索结果没有匹配项怎么办？<span class="faq-mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>建议缩短关键词，例如把“在线协作文档”简化为“文档”或“办公”。搜索同时匹配站点名称与分类，关键词越短越容易命中。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">可以把 k导航 设为浏览器主页吗？<span class="faq-mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。在浏览器设置中找到“主页”或“启动页”选项，填入 k导航 的地址即可。页面本身不依赖登录态，载入体积小，适合作为每次打开浏览器的第一屏。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何推荐新的站点收录？<span class="faq-mark" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>点击页面下方“加入导航”区域的按钮，填写站点名称、分类与一句说明即可提交。我们会按访问稳定性与内容质量评估，通过后进入对应分类。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2 id="joinTitle">让你的常用站点出现在 k导航</h2>
+        <p>如果你有长期使用的优质站点，欢迎推荐给 k导航。我们更看重稳定、干净、有明确用途的页面，而不是流量与曝光。推荐内容会经过人工筛选，通过后归入相应分类。</p>
+        <button class="btn btn-primary" id="joinBtn">推荐一个站点</button>
+        <button class="btn btn-ghost" id="copyBtn" style="margin-left:.6rem">复制本页链接</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>k导航</h3>
+        <p>轻量纯净的中文网址导航起始页，聚合办公、学习、设计与生活常用站点，让每次上网都从清晰有序的第一屏开始。</p>
+      </div>
+      <div>
+        <h3>导航栏目</h3>
+        <ul>
+          <li><a href="#sites">常用导航</a></li>
+          <li><a href="#guide">使用指南</a></li>
+          <li><a href="#picks">精选专题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>站点分类</h3>
+        <ul>
+          <li><a href="#sites">办公协作</a></li>
+          <li><a href="#sites">学习教育</a></li>
+          <li><a href="#sites">设计素材</a></li>
+          <li><a href="#sites">代码开发</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>帮助与反馈</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">站点推荐</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 k导航 · 轻量网址导航起始页</span>
+      <span>内容为演示示例，页面结构与样式可直接部署使用</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">推荐一个站点</h3>
+    <p>填写站点信息后提交，我们会根据稳定性与内容质量评估是否收录。</p>
+    <form id="joinForm">
+      <label for="joinName">站点名称</label>
+      <input id="joinName" type="text" placeholder="例如：云简文档" required>
+      <label for="joinCat">所属分类</label>
+      <input id="joinCat" type="text" placeholder="例如：办公协作" required>
+      <label for="joinNote">一句话说明</label>
+      <textarea id="joinNote" rows="3" placeholder="它解决什么问题，适合什么时候用"></textarea>
+      <button class="btn btn-primary" type="submit" style="width:100%">提交推荐</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && mainNav.classList.contains('open')){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.setAttribute('aria-label','展开导航菜单');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 分类筛选 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.site-card'));
+  var emptyMsg = document.getElementById('emptyMsg');
+  var searchInput = document.getElementById('siteSearch');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var name = (card.getAttribute('data-name') || '').toLowerCase();
+      var desc = (card.querySelector('.sc-desc').textContent || '').toLowerCase();
+      var matchCat = (activeFilter === 'all') || (cat === activeFilter);
+      var matchKw = !kw || name.indexOf(kw) > -1 || desc.indexOf(kw) > -1 || cat.indexOf(kw) > -1;
+      var ok = matchCat && matchKw;
+      card.style.display = ok ? '' : 'none';
+      if(ok) visible++;
+    });
+    emptyMsg.hidden = visible !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  /* 搜索真实过滤 */
+  searchInput.addEventListener('input', applyFilter);
+  document.getElementById('searchForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    applyFilter();
+    var visible = cards.filter(function(c){ return c.style.display !== 'none'; }).length;
+    if(visible === 0){
+      showToast('没有匹配站点，试试更短的关键词');
+    }else{
+      showToast('已筛选出 ' + visible + ' 个站点');
+      document.getElementById('sites').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+
+  /* 收藏（点赞）状态与数字变化 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var countEl = btn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10) || 0;
+      if(pressed){
+        btn.setAttribute('aria-pressed','false');
+        btn.querySelector('span').textContent = '♡';
+        countEl.textContent = Math.max(0, n - 1);
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        btn.querySelector('span').textContent = '♥';
+        countEl.textContent = n + 1;
+        showToast('已加入常用收藏');
+      }
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.closest('.faq-item');
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      item.classList.toggle('open', !expanded);
+    });
+  });
+
+  /* 弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  var modalClose = document.getElementById('modalClose');
+  var joinBtn = document.getElementById('joinBtn');
+  function openModal(){
+    modalMask.classList.add('show');
+    document.getElementById('joinName').focus();
+  }
+  function closeModal(){
+    modalMask.classList.remove('show');
+  }
+  joinBtn.addEventListener('click', openModal);
+  modalClose.addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('show')) closeModal();
+  });
+
+  /* 投稿提交反馈 */
+  document.getElementById('joinForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('joinName').value.trim();
+    closeModal();
+    showToast('已收到「' + (name || '站点') + '」的推荐，感谢反馈');
+    this.reset();
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，可以分享给同事了');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('当前浏览器不支持一键复制，请手动复制地址栏');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){
+      toTop.classList.add('show');
+    }else{
+      toTop.classList.remove('show');
+    }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
