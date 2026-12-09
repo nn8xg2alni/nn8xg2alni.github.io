@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>老师迟到被学校公屏字幕提前预判_校园公屏字幕事件_课堂迟到现象观察</title>
+<meta name="description" content="围绕老师迟到被学校公屏字幕提前预判事件，梳理校园公屏字幕的运行机制、迟到现象的成因与课堂影响，以及学校调度与教师时间管理的经验参考。">
+<meta name="keywords" content="老师迟到被学校公屏字幕提前预判,校园公屏字幕,课堂迟到,校园数字化管理">
+<meta name="author" content="校园观察品牌站">
+<meta property="og:title" content="老师迟到被学校公屏字幕提前预判_校园公屏字幕事件_课堂迟到现象观察">
+<meta property="og:description" content="从公屏字幕预判老师迟到说起，观察校园信息屏、课堂秩序与时间管理的日常逻辑。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --main:#1f5f8b;
+  --main-deep:#143f5e;
+  --main-soft:#e6f0f6;
+  --accent:#e07a2f;
+  --accent-soft:#fbe9da;
+  --ink:#1d2a33;
+  --ink-2:#455a68;
+  --line:#d6e2ea;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(20,63,94,.10);
+  --shadow-sm:0 4px 14px rgba(20,63,94,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--main);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{line-height:1.35;color:var(--main-deep);margin:0 0 .6em}
+h1{font-size:clamp(1.5rem,4vw,2.4rem)}
+h2{font-size:clamp(1.25rem,3vw,1.75rem)}
+h3{font-size:clamp(1.05rem,2.2vw,1.25rem)}
+p{margin:0 0 1em}
+.container{width:min(1160px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--main);color:#fff;padding:.6em 1em;z-index:100}
+.skip:focus{left:8px;top:8px;color:#fff}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;color:var(--main-deep);font-size:1.05rem}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--main),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:800;
+}
+.logo small{display:block;font-size:.68rem;color:var(--ink-2);font-weight:500;letter-spacing:.06em}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.45rem .7rem;font-size:1.05rem;cursor:pointer;color:var(--main-deep);
+}
+.main-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+.main-nav a{
+  display:block;padding:.45rem .7rem;border-radius:9px;font-size:.93rem;
+  color:var(--ink-2);font-weight:600;transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--main-soft);color:var(--main-deep);text-decoration:none}
+.main-nav a[aria-current="true"]{background:var(--main);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#0f3450 0%,#1f5f8b 55%,#2c7ba8 100%);
+  color:#eaf4fa;padding:clamp(2.6rem,7vw,5rem) 0 clamp(2.4rem,6vw,4.2rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -55% 45%;height:70%;
+  background:radial-gradient(circle at center,rgba(224,122,47,.35),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;position:relative;z-index:1}
+.hero h1{color:#fff;margin-bottom:.35em}
+.hero .kicker{
+  display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  padding:.25rem .8rem;border-radius:999px;font-size:.8rem;letter-spacing:.08em;margin-bottom:1rem;
+}
+.hero p{color:#d5e7f1;max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
+.btn{
+  display:inline-block;padding:.7rem 1.3rem;border-radius:999px;font-weight:700;font-size:.94rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#c9691f;color:#fff;text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 18px rgba(224,122,47,.35)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff;text-decoration:none;transform:translateY(-2px)}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--radius);padding:1.1rem 1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.hero-card ul{margin:0;padding-left:1.1rem;color:#dcecf5;font-size:.9rem}
+.hero-card li{margin-bottom:.4rem}
+.ticker{
+  margin-top:1.1rem;display:flex;align-items:center;gap:.6rem;font-size:.84rem;color:#cfe4ef;
+  border-top:1px dashed rgba(255,255,255,.3);padding-top:.8rem;
+}
+.ticker .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:0 0 auto;animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* sections */
+section{padding:clamp(2.4rem,6vw,4.2rem) 0}
+.section-head{max-width:62ch;margin-bottom:clamp(1.3rem,3vw,2.2rem)}
+.section-head .eyebrow{
+  display:inline-block;color:var(--accent);font-weight:800;font-size:.8rem;
+  letter-spacing:.14em;margin-bottom:.4rem;
+}
+.section-head p{color:var(--ink-2);margin-bottom:0}
+.bg-white{background:var(--card)}
+.grid{display:grid;gap:clamp(1rem,2.5vw,1.6rem)}
+.g-3{grid-template-columns:repeat(3,1fr)}
+.g-2{grid-template-columns:repeat(2,1fr)}
+.g-4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b9d2e0}
+.card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--main-soft)}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .card-media img{transform:scale(1.05)}
+.card-body{padding:1.05rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.05rem}
+.card-body p{margin:0;color:var(--ink-2);font-size:.92rem}
+.tag{
+  display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.05em;
+  background:var(--main-soft);color:var(--main-deep);padding:.2rem .6rem;border-radius:999px;
+}
+.tag-accent{background:var(--accent-soft);color:#a65517}
+.meta{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.78rem;color:#6b8090;margin-top:auto;padding-top:.5rem}
+.card-foot{display:flex;gap:.5rem;align-items:center;padding:.7rem 1.15rem;border-top:1px solid var(--line);background:#fbfdfe}
+
+/* article block */
+.article-wrap{display:grid;grid-template-columns:1.6fr .9fr;gap:clamp(1.4rem,3.5vw,2.6rem);align-items:start}
+.prose p{color:#31465a}
+.prose h3{margin-top:1.5em}
+.pullquote{
+  border-left:4px solid var(--accent);background:var(--accent-soft);
+  padding:.9rem 1.1rem;border-radius:0 12px 12px 0;font-weight:600;color:#8a4714;margin:1.2rem 0;
+}
+.side-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.2rem;box-shadow:var(--shadow-sm);margin-bottom:1.2rem;
+}
+.side-card h3{font-size:1rem;margin-bottom:.7rem}
+.side-card ul{margin:0;padding-left:1.1rem;color:var(--ink-2);font-size:.9rem}
+.side-card li{margin-bottom:.55rem}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.stat{background:var(--main-soft);border-radius:12px;padding:.8rem;text-align:center}
+.stat b{display:block;font-size:1.35rem;color:var(--main-deep);line-height:1.2}
+.stat span{font-size:.76rem;color:var(--ink-2)}
+
+/* tabs / filter */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.4rem .95rem;font-size:.86rem;font-weight:600;cursor:pointer;transition:.18s;
+}
+.chip:hover{border-color:var(--main);color:var(--main-deep)}
+.chip[aria-pressed="true"]{background:var(--main);border-color:var(--main);color:#fff}
+.search-box{display:flex;gap:.5rem;margin-bottom:1.1rem;flex-wrap:wrap}
+.search-box input{
+  flex:1 1 220px;padding:.62rem .9rem;border-radius:10px;border:1px solid var(--line);
+  font-size:.92rem;font-family:inherit;color:var(--ink);background:#fff;
+}
+.search-box input:focus{border-color:var(--main);outline:none;box-shadow:0 0 0 3px rgba(31,95,139,.15)}
+.result-hint{font-size:.85rem;color:var(--ink-2);margin-bottom:1rem}
+.empty{display:none;text-align:center;color:var(--ink-2);padding:2rem 1rem;border:1px dashed var(--line);border-radius:var(--radius)}
+.empty.show{display:block}
+
+/* actions */
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.32rem .8rem;font-size:.82rem;font-weight:600;color:var(--ink-2);
+  cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;transition:.18s;font-family:inherit;
+}
+.icon-btn:hover{border-color:var(--main);color:var(--main-deep)}
+.icon-btn[aria-pressed="true"]{background:var(--main-soft);border-color:var(--main);color:var(--main-deep)}
+.icon-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#a65517}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;font-family:inherit;
+  padding:1rem 1.1rem;font-size:.98rem;font-weight:700;color:var(--main-deep);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q::after{content:"+";font-size:1.3rem;color:var(--accent);transition:transform .2s;flex:0 0 auto}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding:0 1.1rem 1.1rem;margin:0;color:var(--ink-2);font-size:.92rem}
+
+/* form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.field{display:flex;flex-direction:column;gap:.3rem}
+.field label{font-size:.85rem;font-weight:700;color:var(--main-deep)}
+.field input,.field textarea,.field select{
+  padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);
+  font-family:inherit;font-size:.9rem;color:var(--ink);background:#fff;
+}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px rgba(31,95,139,.15)}
+.form-note{font-size:.82rem;color:var(--ink-2)}
+.form-feedback{font-size:.86rem;font-weight:700;color:#1c7c53;display:none;margin-top:.4rem}
+.form-feedback.show{display:block}
+
+/* comments */
+.comment{border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;background:#fff;margin-bottom:.8rem}
+.comment-head{display:flex;gap:.6rem;align-items:center;margin-bottom:.4rem}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(140deg,var(--main),var(--accent));color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem;flex:0 0 auto}
+.comment-head b{font-size:.9rem;color:var(--main-deep)}
+.comment-head time{font-size:.76rem;color:#7b8f9d;margin-left:auto}
+.comment p{margin:.2rem 0 0;font-size:.9rem;color:var(--ink-2)}
+.comment-more{display:none;margin-top:.6rem;padding-top:.6rem;border-top:1px dashed var(--line);font-size:.88rem;color:var(--ink-2)}
+.comment.open .comment-more{display:block}
+
+/* footer */
+.site-footer{background:var(--main-deep);color:#c6dbe8;padding:clamp(2.2rem,5vw,3.4rem) 0 1.4rem;font-size:.9rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.7rem}
+.site-footer a{color:#c6dbe8}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin-bottom:.45rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:2rem;padding-top:1.1rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.8rem;color:#9dbacb}
+.footer-tag{background:rgba(255,255,255,.1);border-radius:999px;padding:.15rem .6rem;font-size:.74rem;margin-left:.35rem;color:#dfeef7}
+
+/* toast + modal + backtop */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:120;
+  background:var(--main-deep);color:#fff;padding:.65rem 1.2rem;border-radius:999px;
+  font-size:.88rem;box-shadow:0 10px 26px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(15,40,58,.55);z-index:110;display:none;
+  align-items:center;justify-content:center;padding:1.2rem;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:18px;max-width:460px;width:100%;padding:1.4rem 1.5rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.3);max-height:85vh;overflow:auto;
+}
+.modal h3{margin-bottom:.6rem}
+.modal p{color:var(--ink-2);font-size:.92rem}
+.modal-close{margin-top:.8rem}
+#backTop{
+  position:fixed;right:18px;bottom:20px;z-index:90;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--main-deep);font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow-sm);display:none;place-items:center;transition:.2s;
+}
+#backTop.show{display:grid}
+#backTop:hover{background:var(--main);color:#fff;border-color:var(--main)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .article-wrap{grid-template-columns:1fr}
+  .g-4{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow-sm);display:none;padding:.6rem 0;
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;padding:0 .8rem;gap:.15rem}
+  .main-nav a{padding:.6rem .7rem}
+  .g-3,.g-2{grid-template-columns:1fr}
+  .g-4{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .header-inner{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="返回首页顶部">
+      <span class="logo-mark" aria-hidden="true">公屏</span>
+      <span>公屏字幕观察<small>校园信息屏 · 迟到现象研究</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" aria-current="true">首页</a></li>
+        <li><a href="#event">事件脉络</a></li>
+        <li><a href="#mechanism">公屏机制</a></li>
+        <li><a href="#causes">迟到成因</a></li>
+        <li><a href="#cases">观察样本</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">互动投稿</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="kicker">校园信息屏 · 时间秩序观察</span>
+        <h1>老师迟到被学校公屏字幕提前预判</h1>
+        <p>一块挂在教学楼的公屏字幕，在铃声响起前几秒滚动出温馨提示，于是“老师迟到被学校公屏字幕提前预判”成为校园里被反复讨论的画面。它既是数字化校园调度的一次日常演练，也折射出课堂时间管理的细节。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#event">了解事件脉络</a>
+          <a class="btn btn-ghost" href="#mechanism">公屏字幕如何运作</a>
+        </div>
+        <div class="ticker">
+          <span class="dot" aria-hidden="true"></span>
+          <span>关注要点：公屏字幕、课堂迟到、校园数字化管理、教师时间安排</span>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="观察速览">
+        <h3>现场速览</h3>
+        <ul>
+          <li>课前 3 分钟，公屏自动切换至“候课提示”</li>
+          <li>教师考勤与课表系统联动，出现异常即推送</li>
+          <li>学生先看到提示，客观上形成“提前预判”感</li>
+          <li>校方强调提示属柔性提醒，不作为处分依据</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="event" class="bg-white">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">PART 01 · 事件脉络</span>
+        <h2>老师迟到被学校公屏字幕提前预判：一条字幕如何搅动课堂</h2>
+        <p>这类画面通常出现在上午第二节与下午第一节之间。教学楼大厅的电子公屏原本用来发布通知与考试安排，当它与课表、门禁、考勤数据打通之后，就多了“候课提醒”的用途。所谓“提前预判”，本质上是系统按课表时间推演出的提示，被学生在地理与时间上先一步看到。</p>
+      </div>
+      <div class="grid g-3">
+        <article class="card reveal">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=70" alt="教学楼大厅内的电子公屏与走动学生" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <span class="tag">现场画面</span>
+            <h3>铃声未响，字幕先到</h3>
+            <p>公屏提前切换到候课状态，走廊里的学生边整理书本边抬头看屏幕，讨论声先于铃声出现。</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=70" alt="教师在教室讲台前准备上课的课堂场景" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <span class="tag tag-accent">课堂秩序</span>
+            <h3>提示与实际的落差</h3>
+            <p>系统给出提示，教师可能只晚到一两分钟，也可能因调课临时改线，公屏信息与真实课堂进度之间需要人工校准。</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=70" alt="课本与时钟放在一起表现时间管理" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <span class="tag">管理回应</span>
+            <h3>柔性提醒的边界</h3>
+            <p>校方多次说明，公屏提示是服务性信息，用于提醒学生安静候课，不作为教师考核依据，避免标签化。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="article-wrap" style="margin-top:clamp(1.6rem,4vw,2.6rem)">
+        <div class="prose reveal">
+          <h3>从一次走廊议论说起</h3>
+          <p>事情最早从走廊里的一句玩笑传开：有人看见公屏换了字，便说“连系统都知道老师今天会晚到”。随后这句话被带进班级群，又变成放学后的讨论素材。老师迟到被学校公屏字幕提前预判，本是一个很小的时间差错位，却因为公屏的公共属性而被放大——它出现在所有人都会经过的位置，也出现在所有人都会看的时刻。</p>
+          <p>在校园传播中，公共信息屏具有天然的“广播效应”。一条候课提示，被学生解读为对课堂节奏的预判；在教师视角里，它更像一次流程提醒。两种理解并不冲突，但需要被解释清楚，否则容易让个别教师背上不必要的心理压力。</p>
+          <blockquote class="pullquote">公屏提示的价值，不在于替谁下判断，而在于让等待变得有秩序。</blockquote>
+          <h3>时间线还原</h3>
+          <p>按照多数学校的运行习惯，公屏字幕的切换节点通常设在课前五分钟与课前两分钟。第一轮提示课程与教室信息，第二轮提示候课与安静。若教师未在第二次提示后进入教室，系统才可能追加一条通用提醒。学生在第二轮提示时抬头，就形成了“提前预判”的观感。</p>
+          <p>这一时间线也解释了为什么“老师迟到被学校公屏字幕提前预判”更像一次流程现象：提示发生在教师抵达之前，而教师抵达之后字幕会自动回落到课程信息。整个过程持续几十秒，短到不足以论证任何评价，却足够被记住。</p>
+        </div>
+        <aside class="reveal">
+          <div class="side-card">
+            <h3>关键数据</h3>
+            <div class="stats">
+              <div class="stat"><b>5</b><span>课前提示节点(分钟)</span></div>
+              <div class="stat"><b>2</b><span>候课提醒轮次</span></div>
+              <div class="stat"><b>40</b><span>单次字幕停留(秒)</span></div>
+              <div class="stat"><b>1</b><span>人工校准入口</span></div>
+            </div>
+          </div>
+          <div class="side-card">
+            <h3>相关标签</h3>
+            <p style="font-size:.88rem;color:var(--ink-2);margin:0">校园公屏字幕 · 课堂迟到 · 教师考勤 · 课表联动 · 候课秩序 · 数字化校园</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="mechanism">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">PART 02 · 公屏机制</span>
+        <h2>校园公屏字幕怎么跑起来：课表、考勤与屏端的三角联动</h2>
+        <p>要理解老师迟到被学校公屏字幕提前预判，得先看背后的数据链路。多数校园信息屏并非独立存在，而是由教务课表、门禁刷卡与教师考勤三类数据共同驱动。</p>
+      </div>
+      <div class="grid g-2">
+        <article class="card reveal">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70" alt="信息化教学管理屏幕展示数据界面" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <span class="tag">链路一</span>
+            <h3>课表驱动的时间推演</h3>
+            <p>教务系统按班级与教室生成课表，屏端据此提前排定提示序列。课程临时调整时，若不同步更新，就可能出现“字幕比人先到”的错位。</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=70" alt="教室内的多媒体设备与投影屏幕" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <span class="tag">链路二</span>
+            <h3>考勤与门禁的辅助判断</h3>
+            <p>部分学校将教师入楼记录与候课提示关联，但通常只做参考。是否推送提醒，仍以课表时间与管理员设置为准。</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=70" alt="会议桌前的流程讨论与协作场景" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <span class="tag">链路三</span>
+            <h3>屏端内容审核与模板</h3>
+            <p>公屏文字需符合校园表达规范，语气以中性、服务性为主。候课提醒避免出现针对个人的表述，减少误解空间。</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=800&q=70" alt="桌面上的笔记本与笔记录制管理流程" loading="lazy" width="800" height="500"></div>
+          <div class="card-body">
+            <span class="tag">校准</span>
+            <h3>人工介入的缓冲带</h3>
+            <p>多数学校保留人工临时关闭或延后提示的开关，用于公开课、考试周、临时调课等场景，避免字幕与课堂实际脱节。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="causes" class="bg-white">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">PART 03 · 迟到成因</span>
+        <h2>教师为什么会在铃声后进教室：五类常见情形</h2>
+        <p>“老师迟到被学校公屏字幕提前预判”之所以能引起共情，是因为迟到并不总是态度问题。把情形拆开看，课堂时间管理才更有讨论价值。</p>
+      </div>
+      <div class="grid g-3">
+        <article class="card reveal"><div class="card-body"><span class="tag">情形一</span><h3>连堂与跨楼移动</h3><p>上一节课在另一栋楼，课间十分钟内需要完成板书、答疑与楼层转换，跨楼、跨层是迟到的高频原因。</p></div></article>
+        <article class="card reveal"><div class="card-body"><span class="tag">情形二</span><h3>临时调课与代课</h3><p>调课信息未必第一时间同步到屏端，教师已按新安排进入教室，公屏仍停留在旧课表的候课提示上。</p></div></article>
+        <article class="card reveal"><div class="card-body"><span class="tag">情形三</span><h3>学生事务处理</h3><p>课后答疑、作业收交、突发情况沟通，都会占用课间。教师中途被留在办公室或走廊，属于可预见的延迟。</p></div></article>
+        <article class="card reveal"><div class="card-body"><span class="tag">情形四</span><h3>设备与环境准备</h3><p>多媒体故障、教具取用、实验室安全准备，往往需要提前几分钟，若准备超时就会与候课提示错位。</p></div></article>
+        <article class="card reveal"><div class="card-body"><span class="tag">情形五</span><h3>偶发的个人因素</h3><p>临时身体不适、雨天通勤、电梯排队等偶发因素，个体难以完全控制，也最容易被公屏提示放大。</p></div></article>
+        <article class="card reveal"><div class="card-body"><span class="tag">共性</span><h3>系统性时间缝隙</h3><p>课程转换的固定缝隙只有十分钟，任何环节多花两分钟，就会累积成“老师迟到被学校公屏字幕提前预判”的观感。</p></div></article>
+      </div>
+      <div class="article-wrap" style="margin-top:clamp(1.6rem,4vw,2.6rem)">
+        <div class="prose reveal">
+          <h3>时间缝隙从哪里来</h3>
+          <p>校园里的十分钟课间，理论上是休息时间，实际上承担了移动、答疑、备物与沟通四件事。教师从一个教室走到另一个教室，走廊人流与楼梯拥挤会显著拉长时间。如果再遇上学生追问作业、家长来电、同事交接，十分钟并不够用。</p>
+          <p>公屏字幕把这段时间“可视化”了：它按课表准备好一份提醒，于是所有人都能看见课程即将开始。可视化的好处是秩序更清楚，代价是个别延迟被映照得格外明显。理解这一点，才能公平讨论老师迟到被学校公屏字幕提前预判这一现象。</p>
+          <h3>影响的其实是整条课堂链</h3>
+          <p>教师晚到一分钟，学生可能用两分钟进入状态，课程推进则要压缩后面的练习环节。这种连锁反应在低年级更明显：候课秩序需要被明确引导，公屏提示正好承担了部分引导功能。</p>
+          <p>因此有学校把候课提示设计成三段：先发课程信息，再发安静候课提醒，最后发课前准备清单。三段提示替代了教师进教室后的口头要求，反而让课堂开头的节奏更稳。</p>
+        </div>
+        <aside class="reveal">
+          <div class="side-card">
+            <h3>阅读提示</h3>
+            <p style="font-size:.9rem;color:var(--ink-2);margin:0">以下内容为基于校园信息屏与课堂时间管理的观察整理，便于横向比较不同学校做法。</p>
+          </div>
+          <div class="side-card">
+            <h3>延伸关键词</h3>
+            <p style="font-size:.88rem;color:var(--ink-2);margin:0">候课提醒 · 课间十分钟 · 教师考勤 · 教学秩序 · 屏端提示 · 校园播控</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">PART 04 · 观察样本</span>
+        <h2>六类校园样本：公屏提示如何与课堂节奏相处</h2>
+        <p>不同学校对候课提示的处理并不相同。以下样本按场景归纳，便于对照查看，也可作为校园播控配置时的参考。</p>
+      </div>
+
+      <div class="search-box reveal">
+        <label for="caseSearch" style="position:absolute;left:-9999px">搜索观察样本</label>
+        <input id="caseSearch" type="search" placeholder="输入关键词筛选，例如“调课”“安静”“考勤”">
+        <button class="icon-btn" id="clearSearch" type="button">清空</button>
+      </div>
+      <div class="filters" role="group" aria-label="样本标签筛选">
+        <button class="chip" data-filter="all" aria-pressed="true" type="button">全部</button>
+        <button class="chip" data-filter="提示" aria-pressed="false" type="button">提示策略</button>
+        <button class="chip" data-filter="调课" aria-pressed="false" type="button">调课同步</button>
+        <button class="chip" data-filter="秩序" aria-pressed="false" type="button">课堂秩序</button>
+        <button class="chip" data-filter="考勤" aria-pressed="false" type="button">考勤联动</button>
+      </div>
+      <p class="result-hint" id="resultHint" aria-live="polite">当前显示 6 个样本</p>
+
+      <div class="grid g-3" id="caseGrid">
+        <article class="card reveal" data-tags="提示 秩序">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=70" alt="教室黑板与整齐课桌呈现候课秩序" loading="lazy" width="800" height="500"></div>
+          <div class="card-body"><span class="tag">样本 A</span><h3>三段式候课提示</h3><p>课前五分钟发课程信息，两分钟发安静提醒，一分钟发准备清单，用字幕替代口头强调。</p></div>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> 赞 <b>28</b></button>
+            <button class="icon-btn fav-btn" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+        <article class="card reveal" data-tags="调课 提示">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=70" alt="学生课桌上摊开的课本与笔记" loading="lazy" width="800" height="500"></div>
+          <div class="card-body"><span class="tag">样本 B</span><h3>调课即时同步</h3><p>教务调整后屏端十分钟内刷新，候课提示不再指向旧课表，减少“字幕比人先到”的误读。</p></div>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> 赞 <b>41</b></button>
+            <button class="icon-btn fav-btn" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+        <article class="card reveal" data-tags="秩序 考勤">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=70" alt="走廊尽头的信息公告屏与经过的学生" loading="lazy" width="800" height="500"></div>
+          <div class="card-body"><span class="tag">样本 C</span><h3>屏端只报课程不报人</h3><p>候课提示避免出现个人姓名，只显示班级与课程，降低标签感，也减少了传播中的误解。</p></div>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> 赞 <b>53</b></button>
+            <button class="icon-btn fav-btn" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+        <article class="card reveal" data-tags="考勤 调课">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=70" alt="教师与学生在教室内沟通的场景" loading="lazy" width="800" height="500"></div>
+          <div class="card-body"><span class="tag">样本 D</span><h3>考勤参考而不替代</h3><p>入楼记录只用于排课参考，候课提示仍按课表时间触发，避免把技术判断当成评价结论。</p></div>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> 赞 <b>36</b></button>
+            <button class="icon-btn fav-btn" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+        <article class="card reveal" data-tags="提示 秩序">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=800&q=70" alt="课堂中学生在座位上安静等待上课" loading="lazy" width="800" height="500"></div>
+          <div class="card-body"><span class="tag">样本 E</span><h3>提示语改成服务口吻</h3><p>把“请教师按时到岗”改为“请同学安静候课”，把关注点放回学生，语气更中性。</p></div>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> 赞 <b>62</b></button>
+            <button class="icon-btn fav-btn" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+        <article class="card reveal" data-tags="调课 考勤 秩序">
+          <div class="card-media"><img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=800&q=70" alt="教师办公室内整理教学资料的桌面" loading="lazy" width="800" height="500"></div>
+          <div class="card-body"><span class="tag">样本 F</span><h3>异常提示留人工兜底</h3><p>屏端提示超过两轮仍异常时，由值班教师人工核对，避免系统推送与课堂现实持续脱节。</p></div>
+          <div class="card-foot">
+            <button class="icon-btn like-btn" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> 赞 <b>47</b></button>
+            <button class="icon-btn fav-btn" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="caseEmpty">没有匹配的样本，换个关键词试试。</div>
+    </div>
+  </section>
+
+  <section id="faq" class="bg-white">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">PART 05 · 常见问答</span>
+        <h2>关于公屏预判与课堂迟到的常见疑问</h2>
+        <p>以下问答基于校园信息屏的普遍配置整理，帮助读者快速建立判断框架。</p>
+      </div>
+      <div class="reveal">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">公屏真的能“预测”老师会迟到吗？</button>
+          <div class="faq-a"><p>严格来说是时间推演，不是预测。系统按课表在固定节点切换候课提示，若教师尚未进入教室，提示仍会照常出现，于是形成被“提前预判”的观感。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">这类字幕会作为教师考核依据吗？</button>
+          <div class="faq-a"><p>多数学校明确候课提示属于服务性信息，不进入考核流程。考核通常另有人工听课与考勤记录，屏端文字只用于维护课堂秩序。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么学生比老师更早看到字幕？</button>
+          <div class="faq-a"><p>学生课间多在走廊与教室活动，公屏位于必经位置；教师可能在办公室或另一栋楼整理材料，二者所处空间不同，看到信息的时间自然不同。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何减少字幕与实际的错位？</button>
+          <div class="faq-a"><p>常见做法是调课即时同步、保留人工关闭开关、提示语避免指向个人，并把提示重点放在学生候课行为上，减少对教师个人的影射。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">家长和访客如何理解这类画面？</button>
+          <div class="faq-a"><p>把它看作校园流程的一环即可。公屏提示的目标是让等待有秩序，而不是对个别教师作评价，了解机制后就不容易产生过度联想。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="article-wrap">
+        <div class="reveal">
+          <div class="section-head" style="margin-bottom:1.2rem">
+            <span class="eyebrow">PART 06 · 互动投稿</span>
+            <h2>分享你所在学校的公屏做法</h2>
+            <p>如果你也见过老师迟到被学校公屏字幕提前预判的画面，欢迎留下观察。我们会按栏目整理成可对照的样本，供校园播控配置参考。</p>
+          </div>
+          <form id="submitForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fName">称呼</label>
+                <input id="fName" name="name" type="text" placeholder="例如：高二年级 王同学" required>
+              </div>
+              <div class="field">
+                <label for="fScene">场景类型</label>
+                <select id="fScene" name="scene">
+                  <option>候课提示</option>
+                  <option>调课同步</option>
+                  <option>课堂秩序</option>
+                  <option>考勤联动</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-top:.9rem">
+              <label for="fText">观察描述</label>
+              <textarea id="fText" name="text" placeholder="描述公屏出现的时间、地点与字幕内容，尽量不含个人姓名" required></textarea>
+            </div>
+            <p class="form-note">投稿仅作观察整理，请避免包含可识别个人的信息。</p>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem">
+              <button class="btn btn-primary" type="submit">提交观察</button>
+              <button class="icon-btn" type="button" id="shareBtn">分享本页</button>
+              <button class="icon-btn" type="button" id="copyBtn">复制链接</button>
+              <button class="icon-btn" type="button" id="reportBtn">举报反馈</button>
+            </div>
+            <p class="form-feedback" id="formFeedback" role="status">已收到你的观察，感谢参与整理。</p>
+          </form>
+        </div>
+        <aside class="reveal">
+          <div class="side-card">
+            <h3>评论区摘要</h3>
+            <div class="comment" id="comment1">
+              <div class="comment-head"><span class="avatar" aria-hidden="true">李</span><b>李同学</b><time datetime="2026-11-28">11-28</time></div>
+              <p>我们学校公屏会先播课程，再播“请安静候课”，看完确实更容易安静下来。</p>
+              <button class="icon-btn" type="button" data-comment="comment1" aria-expanded="false">展开回复</button>
+              <div class="comment-more">回复：老师如果因为跨楼晚到，其实大家也理解，关键是提示语别指向个人。</div>
+            </div>
+            <div class="comment" id="comment2">
+              <div class="comment-head"><span class="avatar" aria-hidden="true">陈</span><b>陈老师</b><time datetime="2026-12-01">12-01</time></div>
+              <p>作为教师，看到字幕提前提醒会有压力，但改成服务口吻后好多了，学生也更有秩序。</p>
+              <button class="icon-btn" type="button" data-comment="comment2" aria-expanded="false">展开回复</button>
+              <div class="comment-more">回复：赞同。提示越像提醒学生，越不像评价老师，执行起来阻力越小。</div>
+            </div>
+          </div>
+          <div class="side-card">
+            <h3>作者信息</h3>
+            <p style="font-size:.9rem;color:var(--ink-2);margin:0 0 .7rem">校园信息屏观察组，关注数字化校园中的时间秩序与沟通细节。</p>
+            <button class="icon-btn" type="button" id="authorBtn">查看作者简介</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>公屏字幕观察</h3>
+        <p style="margin:0">围绕老师迟到被学校公屏字幕提前预判的日常现象，记录校园信息屏、课堂秩序与教师时间管理的真实细节，形成可对照的观察样本。</p>
+      </div>
+      <div>
+        <h3>内容导航</h3>
+        <ul>
+          <li><a href="#event">事件脉络</a></li>
+          <li><a href="#mechanism">公屏机制</a></li>
+          <li><a href="#causes">迟到成因</a></li>
+          <li><a href="#cases">观察样本</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>延伸阅读</h3>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#contact">互动投稿</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键词</h3>
+        <p style="margin:0">校园公屏字幕<span class="footer-tag">提示</span><br>课堂迟到<span class="footer-tag">秩序</span><br>校园数字化管理<span class="footer-tag">联动</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 公屏字幕观察 · 内容为观察整理，便于校园场景对照</span>
+      <span>更新于 2026/12/03</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalText">内容</p>
+    <button class="btn btn-primary modal-close" type="button" id="modalClose">知道了</button>
+  </div>
+</div>
+
+<button id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"公屏字幕观察",
+  "url":"https://example.com/gongping-zimu",
+  "description":"围绕老师迟到被学校公屏字幕提前预判现象展开的校园信息屏与课堂秩序观察站点。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"校园信息屏观察组"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"公屏真的能预测老师会迟到吗？","acceptedAnswer":{"@type":"Answer","text":"严格来说是时间推演，不是预测。系统按课表在固定节点切换候课提示，若教师尚未进入教室，提示仍会出现，于是形成提前预判的观感。"}},
+    {"@type":"Question","name":"这类字幕会作为教师考核依据吗？","acceptedAnswer":{"@type":"Answer","text":"多数学校明确候课提示属于服务性信息，不进入考核流程，考核另有人工听课与考勤记录。"}},
+    {"@type":"Question","name":"如何减少字幕与实际的错位？","acceptedAnswer":{"@type":"Answer","text":"常见做法是调课即时同步、保留人工关闭开关、提示语避免指向个人，并把重点放在学生候课行为上。"}}
+  ]
+}
+</script>
+<script>
+(function(){
+  var $ = function(sel, root){ return (root||document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); };
+
+  /* Toast */
+  var toast = $('#toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* Mobile nav */
+  var navToggle = $('#navToggle');
+  var mainNav = $('#mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  $$('#mainNav a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if (mainNav.classList.contains('open')) {
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰ 菜单';
+      }
+    });
+  });
+
+  /* Nav active state */
+  var navLinks = $$('#mainNav a');
+  navLinks.forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.forEach(function(x){ x.removeAttribute('aria-current'); });
+      a.setAttribute('aria-current','true');
+    });
+  });
+
+  /* Search + tag filter */
+  var caseInput = $('#caseSearch');
+  var clearBtn = $('#clearSearch');
+  var chips = $$('.chip');
+  var cards = $$('#caseGrid .card');
+  var hint = $('#resultHint');
+  var empty = $('#caseEmpty');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var kw = (caseInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var text = card.textContent.toLowerCase();
+      var tagOk = activeTag === 'all' || tags.indexOf(activeTag) !== -1;
+      var kwOk = !kw || text.indexOf(kw) !== -1 || tags.toLowerCase().indexOf(kw) !== -1;
+      if (tagOk && kwOk) { card.style.display = ''; visible++; }
+      else { card.style.display = 'none'; }
+    });
+    hint.textContent = '当前显示 ' + visible + ' 个样本';
+    empty.classList.toggle('show', visible === 0);
+  }
+  caseInput.addEventListener('input', applyFilter);
+  clearBtn.addEventListener('click', function(){ caseInput.value = ''; applyFilter(); caseInput.focus(); });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  /* Like */
+  $$('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('b');
+      var n = parseInt(numEl.textContent, 10);
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      if (on) {
+        numEl.textContent = n - 1;
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('liked');
+        btn.querySelector('span').textContent = '♡';
+      } else {
+        numEl.textContent = n + 1;
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('liked');
+        btn.querySelector('span').textContent = '♥';
+      }
+    });
+  });
+
+  /* Favorite */
+  $$('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.textContent = on ? '收藏' : '已收藏';
+      showToast(on ? '已取消收藏' : '已加入收藏');
+    });
+  });
+
+  /* FAQ */
+  $$('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var panel = item.querySelector('.faq-a');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  /* Comments */
+  $$('[data-comment]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-comment');
+      var box = document.getElementById(id);
+      var open = box.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '收起回复' : '展开回复';
+    });
+  });
+
+  /* Modal */
+  var mask = $('#modalMask');
+  var modalTitle = $('#modalTitle');
+  var modalText = $('#modalText');
+  function openModal(title, text){
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    mask.classList.add('show');
+    $('#modalClose').focus();
+  }
+  $('#modalClose').addEventListener('click', function(){ mask.classList.remove('show'); });
+  mask.addEventListener('click', function(e){ if (e.target === mask) mask.classList.remove('show'); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') mask.classList.remove('show'); });
+
+  $('#authorBtn').addEventListener('click', function(){
+    openModal('作者简介', '校园信息屏观察组由关注教育现场的一线教师与毕业校友组成，长期记录公屏字幕、候课提示与课堂时间管理细节。本页内容为观察整理，便于不同学校横向对照。');
+  });
+  $('#reportBtn').addEventListener('click', function(){
+    openModal('举报反馈', '如发现页面内容存在不准确或涉及个人信息的情况，可通过投稿表单注明“举报”，我们会核对来源并做相应调整。');
+  });
+
+  /* Copy link */
+  $('#copyBtn').addEventListener('click', function(){
+    var url = location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制'); }, function(){ showToast('复制失败，请手动复制地址栏'); });
+    } else {
+      showToast('复制失败，请手动复制地址栏');
+    }
+  });
+
+  /* Share */
+  $('#shareBtn').addEventListener('click', function(){
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: location.href }).catch(function(){});
+    } else {
+      showToast('可复制本页链接分享给同事或同学');
+    }
+  });
+
+  /* Form */
+  var form = $('#submitForm');
+  var feedback = $('#formFeedback');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('#fName').value.trim();
+    var text = $('#fText').value.trim();
+    if (!name || !text) {
+      showToast('请先填写称呼与观察描述');
+      return;
+    }
+    feedback.classList.add('show');
+    showToast('观察已提交');
+    form.reset();
+    setTimeout(function(){ feedback.classList.remove('show'); }, 4000);
+  });
+
+  /* Back to top */
+  var backTop = $('#backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 520);
+  }, { passive: true });
+  backTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* Reveal on scroll */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    $$('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    $$('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  applyFilter();
+})();
+</script>
+</body>
+  </html>
