@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>偷偷一个人看b站_独处时看b站的小习惯_一个人刷b站的心情记录</title>
+<meta name="description" content="偷偷一个人看b站，记录一个人刷b站的安静时光：深夜追番、收藏夹私藏、弹幕陪伴与独处心情，分享独处时看b站的真实感受与推荐清单。">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#2f6fed;
+    --brand-deep:#1c3f9e;
+    --accent:#ff8fa3;
+    --mint:#22c1a4;
+    --ink:#1b2233;
+    --ink-soft:#4a5468;
+    --line:#e3e8f4;
+    --bg:#f7f9ff;
+    --card:#ffffff;
+    --shadow:0 10px 30px rgba(31,56,120,.10);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand-deep);text-decoration:none;}
+  a:hover,a:focus-visible{color:var(--brand);text-decoration:underline;}
+  :focus-visible{outline:3px solid rgba(47,111,237,.45);outline-offset:2px;border-radius:6px;}
+  .wrap{width:min(1160px,92vw);margin:0 auto;}
+  h1,h2,h3{line-height:1.35;margin:0 0 .6em;}
+  h1{font-size:clamp(1.6rem,4.2vw,2.6rem);letter-spacing:.5px;}
+  h2{font-size:clamp(1.3rem,2.6vw,1.9rem);}
+  h3{font-size:clamp(1.05rem,1.8vw,1.22rem);}
+  p{margin:0 0 1em;color:var(--ink-soft);}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,249,255,.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+  .logo{
+    font-weight:800;font-size:1.15rem;color:var(--brand-deep);
+    display:inline-flex;align-items:center;gap:.5rem;letter-spacing:.5px;
+  }
+  .logo .dot{
+    width:34px;height:34px;border-radius:11px;flex:none;
+    background:linear-gradient(135deg,var(--brand),var(--mint));
+    display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:900;
+  }
+  nav.main ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0;flex-wrap:wrap;}
+  nav.main a{
+    display:block;padding:.42rem .7rem;border-radius:10px;font-size:.94rem;color:var(--ink-soft);
+    transition:background .2s,color .2s;
+  }
+  nav.main a:hover,nav.main a:focus-visible{background:#e9efff;color:var(--brand-deep);text-decoration:none;}
+  .nav-tools{display:flex;align-items:center;gap:.5rem;}
+  .menu-toggle{
+    display:none;border:1px solid var(--line);background:#fff;border-radius:12px;
+    padding:.45rem .7rem;font-size:.95rem;color:var(--ink);cursor:pointer;
+  }
+  .menu-toggle:active{transform:scale(.97);}
+  @media (max-width:900px){
+    nav.main{
+      display:none;position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:var(--shadow);padding:.7rem 4vw 1rem;
+    }
+    nav.main.open{display:block;}
+    nav.main ul{flex-direction:column;gap:.2rem;}
+    nav.main a{padding:.65rem .6rem;font-size:1rem;}
+    .menu-toggle{display:inline-block;}
+  }
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 380px at 82% -10%,rgba(34,193,164,.22),transparent 60%),
+      radial-gradient(760px 420px at 6% 0%,rgba(47,111,237,.20),transparent 62%),
+      linear-gradient(180deg,#fbfcff,#f2f6ff);
+    padding:3rem 0 3.4rem;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;}
+  .tagline{
+    display:inline-block;font-size:.85rem;letter-spacing:1px;color:var(--brand-deep);
+    background:#e6eeff;border-radius:999px;padding:.28rem .85rem;margin-bottom:1rem;font-weight:600;
+  }
+  .hero p.lead{font-size:clamp(1rem,1.6vw,1.1rem);color:#38425c;max-width:44ch;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+    padding:.7rem 1.25rem;border-radius:12px;font-size:.95rem;font-weight:600;
+    border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;
+    font-family:inherit;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,111,237,.28);}
+  .btn-primary:hover{background:var(--brand-deep);color:#fff;text-decoration:none;}
+  .btn-ghost{background:#fff;border-color:#cdd9f4;color:var(--brand-deep);}
+  .btn-ghost:hover{background:#eef3ff;color:var(--brand-deep);text-decoration:none;}
+  .hero-figure{
+    border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+    border:6px solid #fff;aspect-ratio:4/3;
+  }
+  .hero-figure img{width:100%;height:100%;object-fit:cover;}
+  .hero-meta{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.6rem;}
+  .hero-meta div strong{display:block;font-size:1.3rem;color:var(--brand-deep);}
+  .hero-meta div span{font-size:.85rem;color:var(--ink-soft);}
+
+  /* sections */
+  section{padding:3.4rem 0;}
+  section.alt{background:#fff;}
+  .sec-head{max-width:760px;margin-bottom:2rem;}
+  .sec-head .kicker{
+    font-size:.8rem;font-weight:700;letter-spacing:2px;color:var(--mint);
+    text-transform:uppercase;display:block;margin-bottom:.4rem;
+  }
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem;box-shadow:0 4px 16px rgba(31,56,120,.05);
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+    height:100%;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cfdcfa;}
+  .card h3{margin-bottom:.5rem;}
+  .card p{font-size:.95rem;margin-bottom:.6rem;}
+  .card .icon{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    background:#eef3ff;color:var(--brand-deep);font-weight:800;margin-bottom:.9rem;font-size:1rem;
+  }
+  .card.tint .icon{background:#e6fbf5;color:#0f8f78;}
+
+  /* timeline */
+  .timeline{position:relative;margin:0;padding:0 0 0 1.4rem;list-style:none;border-left:2px solid #d8e2fa;}
+  .timeline li{position:relative;padding:0 0 1.6rem 1.2rem;}
+  .timeline li::before{
+    content:"";position:absolute;left:-1.53rem;top:.45rem;width:12px;height:12px;border-radius:50%;
+    background:var(--brand);border:3px solid #fff;box-shadow:0 0 0 2px #c9d8fa;
+  }
+  .timeline h3{margin-bottom:.25rem;font-size:1.05rem;}
+  .timeline p{font-size:.94rem;margin-bottom:.2rem;}
+  .timeline .time{font-size:.82rem;color:var(--brand-deep);font-weight:700;letter-spacing:.5px;}
+
+  /* filter + list */
+  .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;}
+  .chip{
+    border:1px solid #cdd9f4;background:#fff;color:var(--ink-soft);
+    padding:.4rem .95rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+    transition:all .2s;font-family:inherit;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,111,237,.25);}
+  .search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+  .search-row input{
+    flex:1 1 240px;padding:.7rem 1rem;border-radius:12px;border:1px solid #cdd9f4;
+    font-family:inherit;font-size:.95rem;background:#fff;color:var(--ink);
+  }
+  .search-row input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(47,111,237,.16);}
+  .counter{font-size:.85rem;color:var(--ink-soft);align-self:center;}
+  .item-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;}
+  .item{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.3rem;
+    display:flex;flex-direction:column;gap:.5rem;transition:box-shadow .2s,transform .2s;
+  }
+  .item:hover{box-shadow:var(--shadow);transform:translateY(-3px);}
+  .item .meta{font-size:.8rem;color:#7682a0;display:flex;gap:.6rem;flex-wrap:wrap;}
+  .item .meta .cat{color:var(--mint);font-weight:700;}
+  .item h3{font-size:1.02rem;margin:0;}
+  .item p{font-size:.9rem;margin:0;}
+  .item .row{display:flex;align-items:center;gap:.6rem;margin-top:.4rem;flex-wrap:wrap;}
+  .like-btn,.fav-btn{
+    border:1px solid #dbe4f8;background:#fff;border-radius:999px;padding:.3rem .8rem;
+    font-size:.83rem;color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;
+    font-family:inherit;transition:all .2s;
+  }
+  .like-btn:hover,.fav-btn:hover{border-color:var(--brand);color:var(--brand-deep);}
+  .like-btn.on{background:#ffe9ee;border-color:#ffb8c6;color:#c9304f;}
+  .fav-btn.on{background:#e8f1ff;border-color:#b6cdfa;color:var(--brand-deep);}
+  .empty-msg{padding:2rem;text-align:center;color:var(--ink-soft);background:#fff;border-radius:16px;border:1px dashed #cdd9f4;}
+
+  /* faq */
+  .faq{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff;}
+  .faq details{border-bottom:1px solid var(--line);}
+  .faq details:last-child{border-bottom:none;}
+  .faq summary{
+    padding:1.05rem 1.3rem;cursor:pointer;font-weight:600;font-size:.98rem;color:var(--ink);
+    list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  }
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+";font-size:1.25rem;color:var(--brand);transition:transform .25s;flex:none;}
+  .faq details[open] summary::after{transform:rotate(45deg);}
+  .faq details[open] summary{background:#f4f8ff;color:var(--brand-deep);}
+  .faq .ans{padding:0 1.3rem 1.15rem;font-size:.94rem;color:var(--ink-soft);}
+
+  /* footer */
+  footer.site{
+    background:#101a33;color:#c3cde6;padding:3rem 0 1.6rem;margin-top:0;
+  }
+  footer.site a{color:#dfe7fb;}
+  footer.site a:hover{color:#fff;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;}
+  footer.site h3{color:#fff;font-size:1rem;margin-bottom:.8rem;}
+  footer.site p{color:#93a1c4;font-size:.9rem;}
+  footer .foot-links{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.9rem;}
+  .foot-bottom{
+    border-top:1px solid #223055;margin-top:2rem;padding-top:1.2rem;
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#7c8bb0;
+  }
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .grid-3{grid-template-columns:1fr 1fr;}
+    .item-list{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:640px){
+    section{padding:2.4rem 0;}
+    .grid-3,.grid-2,.foot-grid{grid-template-columns:1fr;}
+    .hero{padding:2rem 0 2.4rem;}
+    .hero-meta{gap:1.1rem;}
+  }
+
+  /* toast + modal */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:#1b2233;color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.9rem;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+    box-shadow:0 12px 30px rgba(0,0,0,.28);max-width:88vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(16,26,51,.55);display:none;
+    place-items:center;padding:5vw;z-index:90;
+  }
+  .modal-mask.show{display:grid;}
+  .modal{
+    background:#fff;border-radius:20px;padding:1.8rem;max-width:460px;width:100%;
+    box-shadow:0 24px 60px rgba(0,0,0,.3);
+  }
+  .modal h3{margin-top:0;}
+  .modal p{font-size:.94rem;}
+  .modal .close{
+    float:right;border:none;background:#eef3ff;color:var(--brand-deep);
+    width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:1rem;font-family:inherit;
+  }
+  .back-top{
+    position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:14px;
+    background:#fff;color:var(--brand-deep);border:1px solid #cdd9f4;cursor:pointer;
+    display:none;place-items:center;box-shadow:var(--shadow);z-index:60;font-size:1rem;font-family:inherit;
+  }
+  .back-top.show{display:grid;}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"偷偷一个人看b站",
+  "url":"https://example.com/",
+  "description":"记录一个人悄悄刷b站的独处时光、收藏清单与深夜追番心情。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"偷偷一个人看b站"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="偷偷一个人看b站 首页">
+      <span class="dot" aria-hidden="true">B</span>偷偷一个人看b站
+    </a>
+    <nav class="main" id="mainNav" aria-label="主要导航">
+      <ul>
+        <li><a href="#why">独处理由</a></li>
+        <li><a href="#hours">时段图鉴</a></li>
+        <li><a href="#list">私藏清单</a></li>
+        <li><a href="#howto">观看方式</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tagline">一个人的小屏幕时光</span>
+        <h1 id="heroTitle">偷偷一个人看b站，把深夜变成自己的频道</h1>
+        <p class="lead">关掉群消息，戴上耳机，屏幕亮起的那一刻，世界只剩下自己和一格格缩略图。偷偷一个人看b站，不是孤单，而是一种被认真对待的独处方式——在这里，你可以毫无负担地追番、看纪录片、刷生活区，也可以只是让弹幕陪自己坐一会儿。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#list">看看私藏清单</a>
+          <button class="btn btn-ghost" id="shareBtn" type="button">复制本页链接</button>
+        </div>
+        <div class="hero-meta">
+          <div><strong>12</strong><span>个独处场景</span></div>
+          <div><strong>6</strong><span>类私藏内容</span></div>
+          <div><strong>2026</strong><span>持续更新中</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=70" alt="深夜独自在书桌前看b站视频的安静场景" loading="eager" width="900" height="675">
+      </figure>
+    </div>
+  </section>
+
+  <section id="why" aria-labelledby="whyTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Why alone</span>
+        <h2 id="whyTitle">为什么越来越多人喜欢偷偷一个人看b站</h2>
+        <p>有人把看b站当作放松，有人把它当成睡前仪式。一个人看时，不必解释自己为什么笑，也不必担心进度被谁打断。偷偷一个人看b站，其实是在给自己留一块不被打扰的自留地。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">01</div>
+          <h3>不用迁就谁的进度条</h3>
+          <p>一个人看b站时，可以反复拖回喜欢的那一帧，也能一口气刷完整个合集。看到一半暂停去倒水，回来时画面停在原处，像有人替你按住了时间。</p>
+        </article>
+        <article class="card tint">
+          <div class="icon" aria-hidden="true">02</div>
+          <h3>弹幕是安静的陪伴</h3>
+          <p>即使房间只有自己，飘过的弹幕也像隔着屏幕的低声交谈。偷偷一个人看b站的人，往往最懂那种被陌生人的一句“哈哈哈”接住的情绪。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">03</div>
+          <h3>收藏夹是私人书房</h3>
+          <p>收藏夹里躺着没看完的纪录片、存了很久的食谱和循环无数遍的现场。一个人翻看自己的收藏，比刷推荐流更像整理内心。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="hours" class="alt" aria-labelledby="hoursTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Time map</span>
+        <h2 id="hoursTitle">一个人刷b站的时段图鉴</h2>
+        <p>同样的页面，在不同时间点打开会有不同的味道。偷偷一个人看b站，时间往往比内容更能决定那一刻的心情。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="time">07:30 通勤前十分钟</span>
+          <h3>用一条短片开机</h3>
+          <p>闹钟响过两轮，先别急着起床。顺手点开一条五分钟的vlog，让别人的早餐和街景替你把一天慢慢启动。</p>
+        </li>
+        <li>
+          <span class="time">13:10 午休的折叠时间</span>
+          <h3>在工位上偷偷看一段</h3>
+          <p>屏幕调到最低亮度，进度条拉到一半，看美食区或宠物区，二十分钟后再假装什么都没发生地回到表格前。</p>
+        </li>
+        <li>
+          <span class="time">21:00 洗完澡的黄金档</span>
+          <h3>追番与纪录片</h3>
+          <p>这是一个人看b站最舍得的时段，弹幕密度刚好，广告时间用来擦头发，更新提示弹出来时心跳会快半拍。</p>
+        </li>
+        <li>
+          <span class="time">00:40 深夜的私享场</span>
+          <h3>只剩屏幕亮着</h3>
+          <p>房间安静到能听见风扇声。偷偷一个人看b站的人都知道，这个时段最适合看长视频，进度条走得越慢越好。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="list" aria-labelledby="listTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Personal list</span>
+        <h2 id="listTitle">偷偷一个人看b站时，值得留存的私藏清单</h2>
+        <p>下面这些条目按场景整理，可用标签筛选，也可以直接搜索关键词。喜欢或收藏的状态会实时变化，方便你下次回来继续找。</p>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="按场景筛选">
+        <button class="chip active" data-cat="全部" type="button">全部</button>
+        <button class="chip" data-cat="追番" type="button">追番</button>
+        <button class="chip" data-cat="纪录片" type="button">纪录片</button>
+        <button class="chip" data-cat="生活区" type="button">生活区</button>
+        <button class="chip" data-cat="学习" type="button">学习</button>
+      </div>
+
+      <div class="search-row">
+        <label class="sr-only" for="searchInput">搜索私藏清单</label>
+        <input id="searchInput" type="search" placeholder="搜索：深夜、纪录片、通勤、循环播放……" autocomplete="off">
+        <span class="counter" id="counter" aria-live="polite"></span>
+      </div>
+
+      <div class="item-list" id="itemList"></div>
+      <p class="empty-msg" id="emptyMsg" hidden>没有找到匹配的条目，换个关键词或切换标签试试。</p>
+    </div>
+  </section>
+
+  <section id="howto" class="alt" aria-labelledby="howtoTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">How to</span>
+        <h2 id="howtoTitle">一个人看b站，也可以看得很讲究</h2>
+        <p>独处不是将就。稍微调整几个习惯，偷偷一个人看b站的体验会更舒服，也更经得起时间的考验。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>把亮度交给环境，把音量交给耳朵</h3>
+          <p>深夜看视频时把屏幕亮度压到刚好能看清字幕的程度，音量留一格给弹幕提示音。一个人看b站时，感官越安静，内容越清晰。</p>
+        </article>
+        <article class="card">
+          <h3>用稍后再看代替无限下滑</h3>
+          <p>看到感兴趣的标题先放进稍后再看，而不是立刻点开。这样一个人刷b站不会变成无底洞，第二天还能从清单里挑最想看的那个。</p>
+        </article>
+        <article class="card">
+          <h3>给收藏夹分文件夹</h3>
+          <p>把追番、纪录片、教程、生活碎片分开存放。偷偷一个人看b站的乐趣之一，就是某天翻到半年前存下的视频，重新看完。</p>
+        </article>
+        <article class="card">
+          <h3>定期清理关注列表</h3>
+          <p>不再更新的、风格变了的、每次划过都不点开的，都可以取关。一个人看b站，信息流干净了，独处才不被噪声占满。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="voices" aria-labelledby="voicesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Voices</span>
+        <h2 id="voicesTitle">那些偷偷一个人看b站的人，都在看什么</h2>
+        <p>不同的人有不同的独处方式，但打开b站的动作往往相似：拉上窗帘、插上耳机、把手机静音。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>备考的人</h3>
+          <p>把学习区当作自习室，一小时专注、十分钟休息。偷偷一个人看b站的时候，会在评论区留下一句“今天也学完了”，然后关掉页面继续刷题。</p>
+        </article>
+        <article class="card">
+          <h3>刚搬家的人</h3>
+          <p>新房间还堆着纸箱，先打开一条生活区视频当背景音。一个人看b站，让陌生的屋子先有了点人气，再慢慢拆箱。</p>
+        </article>
+        <article class="card">
+          <h3>夜班回家的人</h3>
+          <p>凌晨到家，不想立刻睡。看一段美食视频、一段旅行vlog，让别人的白天替自己补上一点日光，然后安心关灯。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于偷偷一个人看b站，常被问到的事</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>一个人看b站会觉得孤单吗？</summary>
+          <div class="ans">孤单和独处是两件事。偷偷一个人看b站时，弹幕、评论区、收藏夹都在提供一种轻量的连接感，很多人反而觉得这是最放松的时刻。</div>
+        </details>
+        <details>
+          <summary>深夜看视频怎么控制时间？</summary>
+          <div class="ans">可以给自己设一个“最后一条”的规则：只允许从稍后再看里挑一条，看完就关屏。把手机放在离床远一点的位置，也比单纯靠意志力更有效。</div>
+        </details>
+        <details>
+          <summary>收藏夹太多太乱怎么办？</summary>
+          <div class="ans">按用途分成追番、学习、生活、灵感四个文件夹，每周固定一天整理。一个人看b站的乐趣，应该来自内容，而不是整理不完的清单。</div>
+        </details>
+        <details>
+          <summary>为什么更喜欢一个人看，而不是和人一起？</summary>
+          <div class="ans">因为一个人看时不需要解释笑点，也不用配合别人的进度。偷偷一个人看b站，是把娱乐时间完整地还给自己。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>偷偷一个人看b站</h3>
+        <p>记录一个人刷b站的安静时光：深夜追番、收藏夹私藏、弹幕陪伴与独处心情。愿每次打开屏幕，都是自己愿意待着的地方。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul class="foot-links">
+          <li><a href="#why">独处理由</a></li>
+          <li><a href="#hours">时段图鉴</a></li>
+          <li><a href="#list">私藏清单</a></li>
+          <li><a href="#howto">观看方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键词</h3>
+        <ul class="foot-links">
+          <li><a href="#top">偷偷一个人看b站</a></li>
+          <li><a href="#list">一个人刷b站清单</a></li>
+          <li><a href="#hours">深夜看b站</a></li>
+          <li><a href="#howto">b站独处时光</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 偷偷一个人看b站 · 内容为个人体验整理</span>
+      <span>更新时间：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-mask" id="modalMask" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="modalClose" type="button" aria-label="关闭">✕</button>
+    <h3 id="modalTitle">分享这条独处记录</h3>
+    <p>把这个页面发给同样喜欢一个人看b站的朋友，或者先存进自己的稍后再看。一个人的时间，也值得被认真收藏。</p>
+    <button class="btn btn-primary" id="modalCopy" type="button">再次复制链接</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 900){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+      }
+    });
+  });
+
+  /* 数据 */
+  var DATA = [
+    {cat:'追番', title:'深夜重看旧番的那一刻', desc:'进度条回到第一集，弹幕里全是“我又来了”。偷偷一个人看b站时，重看旧番比追新番更让人安心。', key:'深夜 追番 弹幕 重看', likes:128, id:1},
+    {cat:'纪录片', title:'一个人看完三集人文纪录片', desc:'没有催更，也没有人问你在看什么。纪录片适合一个人慢慢看，看到第三集时天已经蒙蒙亮。', key:'纪录片 人文 长视频 深夜', likes:96, id:2},
+    {cat:'生活区', title:'把生活区当作背景音', desc:'洗衣服、叠被子、准备第二天的午饭，屏幕里的人在做饭、搬家、逛菜市场，房间就有了人声。', key:'生活区 背景音 日常 通勤', likes:87, id:3},
+    {cat:'学习', title:'学习区的两小时专注', desc:'打开计时视频，跟着进度条一起做题。一个人看b站也可以很自律，休息十分钟再继续。', key:'学习 专注 备考 计时', likes:154, id:4},
+    {cat:'追番', title:'新番更新的固定仪式', desc:'每周四晚上把手机调成勿扰，准时等更新。偷偷一个人看b站的人，往往最记得每一部的更新时间。', key:'追番 新番 更新 仪式', likes:112, id:5},
+    {cat:'纪录片', title:'美食纪录片里的深夜馋', desc:'明明刚吃过饭，看到第十三分钟还是想点外卖。一个人看美食纪录片，是一种自愿的折磨。', key:'美食 纪录片 深夜 外卖', likes:73, id:6},
+    {cat:'生活区', title:'旅行vlog里的替代性出门', desc:'周末不想出门时，就跟着vlog去一趟海边。一个人刷b站，也能让一天有点流动感。', key:'旅行 vlog 周末 生活区', likes:91, id:7},
+    {cat:'学习', title:'收藏夹里的教程终于点开', desc:'存了半年的剪辑教程，某个下雨的下午终于打开。进度条走得慢，笔记却记得很认真。', key:'教程 学习 收藏 剪辑', likes:65, id:8},
+    {cat:'追番', title:'单集循环播放的BGM', desc:'某一段配乐反复拖回，最后干脆去音乐区找完整版。偷偷一个人看b站，常常从一集变成一整个歌单。', key:'配乐 循环 追番 音乐', likes:104, id:9},
+    {cat:'生活区', title:'宠物区的十分钟治愈', desc:'午休只剩十分钟，点开一集合集。看完关掉屏幕，下午的会议好像也没那么难熬了。', key:'宠物 治愈 午休 生活区', likes:139, id:10},
+    {cat:'纪录片', title:'自然纪录片与周末的窗', desc:'把窗帘拉开一半，让阳光和屏幕一起亮着。一个人看自然纪录片，房间会显得比平时大一点。', key:'自然 纪录片 周末 阳光', likes:58, id:11},
+    {cat:'学习', title:'评论区里的小小打气', desc:'在一个学习直播下留言“今天也学完了”，第二天收到陌生人的点赞。一个人看b站，也能被轻轻回应。', key:'学习 直播 评论 打气', likes:121, id:12}
+  ];
+
+  var listEl = document.getElementById('itemList');
+  var counterEl = document.getElementById('counter');
+  var emptyEl = document.getElementById('emptyMsg');
+  var searchEl = document.getElementById('searchInput');
+  var filterEl = document.getElementById('filters');
+  var currentCat = '全部';
+  var liked = {};
+  var faved = {};
+
+  function render(){
+    var q = searchEl.value.trim().toLowerCase();
+    var results = DATA.filter(function(it){
+      var catOK = currentCat === '全部' || it.cat === currentCat;
+      var hay = (it.title + ' ' + it.desc + ' ' + it.key + ' ' + it.cat).toLowerCase();
+      var qOK = !q || hay.indexOf(q) !== -1;
+      return catOK && qOK;
+    });
+    counterEl.textContent = '共 ' + results.length + ' 条';
+    emptyEl.hidden = results.length !== 0;
+    listEl.innerHTML = '';
+    results.forEach(function(it){
+      var card = document.createElement('article');
+      card.className = 'item';
+      var isLiked = !!liked[it.id];
+      var isFaved = !!faved[it.id];
+      card.innerHTML =
+        '<div class="meta"><span class="cat">' + it.cat + '</span><span>适合一个人看</span></div>' +
+        '<h3>' + it.title + '</h3>' +
+        '<p>' + it.desc + '</p>' +
+        '<div class="row">' +
+          '<button class="like-btn' + (isLiked ? ' on' : '') + '" type="button" aria-pressed="' + isLiked + '">' +
+            '<span aria-hidden="true">♥</span> <span class="num">' + (it.likes + (isLiked ? 1 : 0)) + '</span>' +
+          '</button>' +
+          '<button class="fav-btn' + (isFaved ? ' on' : '') + '" type="button" aria-pressed="' + isFaved + '">' +
+            (isFaved ? '已收藏' : '收藏') +
+          '</button>' +
+        '</div>';
+      var likeBtn = card.querySelector('.like-btn');
+      var favBtn = card.querySelector('.fav-btn');
+      likeBtn.addEventListener('click', function(){
+        liked[it.id] = !liked[it.id];
+        likeBtn.classList.toggle('on', liked[it.id]);
+        likeBtn.setAttribute('aria-pressed', liked[it.id] ? 'true' : 'false');
+        likeBtn.querySelector('.num').textContent = it.likes + (liked[it.id] ? 1 : 0);
+        showToast(liked[it.id] ? '已点赞，谢谢你的共鸣' : '已取消点赞');
+      });
+      favBtn.addEventListener('click', function(){
+        faved[it.id] = !faved[it.id];
+        favBtn.classList.toggle('on', faved[it.id]);
+        favBtn.setAttribute('aria-pressed', faved[it.id] ? 'true' : 'false');
+        favBtn.textContent = faved[it.id] ? '已收藏' : '收藏';
+        showToast(faved[it.id] ? '已加入你的私藏清单' : '已从私藏清单移除');
+      });
+      listEl.appendChild(card);
+    });
+  }
+
+  filterEl.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    filterEl.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+    btn.classList.add('active');
+    currentCat = btn.getAttribute('data-cat');
+    render();
+  });
+
+  searchEl.addEventListener('input', render);
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 复制链接 / 分享 */
+  function copyLink(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，去分享给朋友吧');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('链接已复制，去分享给朋友吧'); }
+    catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+  document.getElementById('shareBtn').addEventListener('click', copyLink);
+
+  var mask = document.getElementById('modalMask');
+  document.getElementById('modalCopy').addEventListener('click', copyLink);
+  document.getElementById('modalClose').addEventListener('click', function(){
+    mask.classList.remove('show');
+    mask.setAttribute('aria-hidden','true');
+  });
+  mask.addEventListener('click', function(e){
+    if(e.target === mask){
+      mask.classList.remove('show');
+      mask.setAttribute('aria-hidden','true');
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      mask.classList.remove('show');
+      mask.setAttribute('aria-hidden','true');
+    }
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
